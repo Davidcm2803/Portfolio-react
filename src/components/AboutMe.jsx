@@ -44,7 +44,7 @@ export const AboutMe = () => {
                 Get In Touch
               </a>
               <button
-                onClick={() => window.open("/David_Resume.pdf", "_blank")}
+                onClick={() => window.open("/David_Castillo_Resume.pdf", "_blank")}
                 className="inline-flex items-center justify-center gap-2 px-6 py-3 bg-primary text-white rounded-lg font-medium hover:bg-emerald-600 transition-all transform hover:scale-105"
               >
                 <Download className="w-5 h-5 shrink-0" />
