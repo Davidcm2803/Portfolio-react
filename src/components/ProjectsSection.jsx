@@ -14,8 +14,6 @@ import {
 } from "lucide-react";
 import { PROJECT_CATEGORIES, projects } from "@/data/projects";
 
-const INITIAL_GRID_COUNT = 6;
-
 const ProjectModal = ({ project, onClose }) => {
   useEffect(() => {
     if (!project) return;
@@ -218,7 +216,7 @@ const ProjectModal = ({ project, onClose }) => {
 const FlagshipCard = ({ project, index, onSelect }) => {
   const [hovered, setHovered] = useState(false);
   const isGameDemo = project.demoLabel === "Play in Browser";
-  const maxVisibleTags = 7;
+  const maxVisibleTags = 5;
   const visibleTags = project.tags.slice(0, maxVisibleTags);
   const extraCount = project.tags.length - visibleTags.length;
 
@@ -226,7 +224,7 @@ const FlagshipCard = ({ project, index, onSelect }) => {
     <article
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="group relative bg-card/90 backdrop-blur-md rounded-2xl overflow-hidden border border-zinc-900/20 hover:border-zinc-900/65 dark:border-red-500/25 dark:hover:border-red-500/65 shadow-lg hover:shadow-2xl hover:shadow-zinc-900/15 dark:hover:shadow-red-600/15 transition-all duration-500 hover:-translate-y-1 flex flex-col text-left"
+      className="group relative bg-card/90 backdrop-blur-md rounded-xl overflow-hidden border border-zinc-900/20 hover:border-zinc-900/65 dark:border-red-500/25 dark:hover:border-red-500/65 shadow-md hover:shadow-xl hover:shadow-zinc-900/15 dark:hover:shadow-red-600/15 transition-all duration-500 hover:-translate-y-1 flex flex-col text-left"
       style={{
         animation: `fadeInUp 0.55s ease-out ${index * 0.1}s both`,
       }}
@@ -234,7 +232,7 @@ const FlagshipCard = ({ project, index, onSelect }) => {
       <button
         type="button"
         onClick={() => onSelect(project)}
-        className="relative w-full aspect-[16/9] overflow-hidden bg-muted flex items-center justify-center text-left cursor-pointer focus:outline-none"
+        className="relative w-full h-44 sm:h-48 overflow-hidden bg-muted flex items-center justify-center text-left cursor-pointer focus:outline-none"
         style={{ backgroundColor: project.imageBg || undefined }}
       >
         <img
@@ -251,47 +249,47 @@ const FlagshipCard = ({ project, index, onSelect }) => {
           }
         />
 
-        <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/60 via-black/15 to-transparent pointer-events-none" />
+        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-black/60 via-black/15 to-transparent pointer-events-none" />
 
-        <div className="absolute top-3.5 left-3.5 flex items-center gap-2">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-primary text-white shadow-md">
-            <Sparkles size={12} />
+        <div className="absolute top-3 left-3 flex items-center gap-2">
+          <span className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-primary text-white shadow-md">
+            <Sparkles size={11} />
             {project.badge}
           </span>
         </div>
 
-        <span className="absolute top-3.5 right-3.5 px-3 py-1 rounded-full text-xs font-medium bg-black/65 text-white border border-white/15 backdrop-blur-md">
+        <span className="absolute top-3 right-3 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-black/65 text-white border border-white/15 backdrop-blur-md">
           {project.language}
         </span>
 
-        <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-black/70 text-white border border-white/15 backdrop-blur-md opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
-          <Layers size={12} />
-          Architecture &amp; Highlights
+        <span className="absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-black/70 text-white border border-white/15 backdrop-blur-md opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
+          <Layers size={11} />
+          Architecture
         </span>
       </button>
 
-      <div className="p-6 flex flex-col flex-1 gap-4">
-        <div className="space-y-1">
+      <div className="p-4 sm:p-5 flex flex-col flex-1 gap-3">
+        <div className="space-y-0.5">
           <button
             type="button"
             onClick={() => onSelect(project)}
             className="text-left cursor-pointer"
           >
-            <h3 className="text-2xl font-bold text-foreground transition-colors duration-300 group-hover:text-primary">
+            <h3 className="text-xl font-bold text-foreground transition-colors duration-300 group-hover:text-primary">
               {project.title}
             </h3>
           </button>
-          <p className="text-xs sm:text-sm font-medium text-primary/90">
+          <p className="text-xs font-medium text-primary/90 line-clamp-1">
             {project.subtitle}
           </p>
         </div>
 
         {project.metrics && (
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-1.5">
             {project.metrics.map((metric) => (
               <span
                 key={metric}
-                className="px-2.5 py-1 text-xs font-semibold rounded-md bg-primary/10 text-primary border border-primary/20"
+                className="px-2 py-0.5 text-[11px] font-semibold rounded-md bg-primary/10 text-primary border border-primary/20"
               >
                 {metric}
               </span>
@@ -299,7 +297,7 @@ const FlagshipCard = ({ project, index, onSelect }) => {
           </div>
         )}
 
-        <p className="text-muted-foreground text-sm leading-relaxed">
+        <p className="text-muted-foreground text-xs sm:text-sm leading-relaxed line-clamp-3">
           {project.description}
         </p>
 
@@ -307,7 +305,7 @@ const FlagshipCard = ({ project, index, onSelect }) => {
           {visibleTags.map((tag) => (
             <span
               key={tag}
-              className="px-2.5 py-1 text-xs font-medium bg-secondary text-secondary-foreground rounded-full border border-border transition-colors duration-300 hover:border-primary/60"
+              className="px-2 py-0.5 text-[11px] font-medium bg-secondary text-secondary-foreground rounded-full border border-border transition-colors duration-300 hover:border-primary/60"
             >
               {tag}
             </span>
@@ -316,7 +314,7 @@ const FlagshipCard = ({ project, index, onSelect }) => {
             <button
               type="button"
               onClick={() => onSelect(project)}
-              className="px-2.5 py-1 text-xs font-semibold bg-primary/10 text-primary rounded-full border border-primary/25 hover:bg-primary/20 transition-colors cursor-pointer"
+              className="px-2 py-0.5 text-[11px] font-semibold bg-primary/10 text-primary rounded-full border border-primary/25 hover:bg-primary/20 transition-colors cursor-pointer"
             >
               +{extraCount} more
             </button>
@@ -325,18 +323,18 @@ const FlagshipCard = ({ project, index, onSelect }) => {
 
         <div className="flex-1" />
 
-        <div className="flex flex-wrap gap-2.5 pt-2">
+        <div className="flex flex-wrap gap-2 pt-1">
           {project.demoUrl && (
             <a
               href={project.demoUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 min-w-[130px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-sm font-semibold bg-primary text-white rounded-xl shadow-sm hover:opacity-90 hover:scale-[1.01] transition-all duration-300"
+              className="flex-1 min-w-[120px] inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-semibold bg-primary text-white rounded-lg shadow-sm hover:opacity-90 hover:scale-[1.01] transition-all duration-300"
             >
               {isGameDemo ? (
-                <Gamepad2 size={16} />
+                <Gamepad2 size={15} />
               ) : (
-                <ExternalLink size={15} />
+                <ExternalLink size={14} />
               )}
               {project.demoLabel || "Live Demo"}
             </a>
@@ -346,18 +344,18 @@ const FlagshipCard = ({ project, index, onSelect }) => {
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex-1 min-w-[110px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-sm font-medium border border-border rounded-xl hover:border-primary hover:bg-primary/10 transition-all duration-300"
+              className="flex-1 min-w-[100px] inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium border border-border rounded-lg hover:border-primary hover:bg-primary/10 transition-all duration-300"
             >
-              <Github size={16} />
+              <Github size={15} />
               GitHub
             </a>
           )}
           <button
             type="button"
             onClick={() => onSelect(project)}
-            className="inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 text-sm font-medium bg-secondary text-secondary-foreground border border-border rounded-xl hover:border-primary hover:text-primary transition-all duration-300 cursor-pointer"
+            className="inline-flex items-center justify-center gap-1 px-3 py-2 text-xs sm:text-sm font-medium bg-secondary text-secondary-foreground border border-border rounded-lg hover:border-primary hover:text-primary transition-all duration-300 cursor-pointer"
           >
-            <Layers size={15} />
+            <Layers size={14} />
             Details
           </button>
         </div>
@@ -392,7 +390,7 @@ const ProjectCard = ({ project, index, onSelect }) => {
       <button
         type="button"
         onClick={() => onSelect(project)}
-        className="relative h-44 w-full overflow-hidden bg-muted flex items-center justify-center cursor-pointer focus:outline-none"
+        className="relative h-40 w-full overflow-hidden bg-muted flex items-center justify-center cursor-pointer focus:outline-none"
         style={{ backgroundColor: project.imageBg || undefined }}
       >
         <img
@@ -421,7 +419,7 @@ const ProjectCard = ({ project, index, onSelect }) => {
         </span>
       </button>
 
-      <div className="p-5 flex flex-col flex-1 gap-3">
+      <div className="p-4 flex flex-col flex-1 gap-2.5">
         <div className="space-y-0.5">
           <button
             type="button"
@@ -516,7 +514,7 @@ const ProjectCard = ({ project, index, onSelect }) => {
 
 export const ProjectsSection = () => {
   const [activeCategory, setActiveCategory] = useState("All");
-  const [showAll, setShowAll] = useState(false);
+  const [showMoreRepos, setShowMoreRepos] = useState(false);
   const [selectedProject, setSelectedProject] = useState(null);
 
   const categoryCounts = useMemo(() => {
@@ -532,25 +530,32 @@ export const ProjectsSection = () => {
     []
   );
 
-  const nonFlagshipProjects = useMemo(
-    () => projects.filter((p) => !p.featured),
+  // On "All": show projects with Live Demo on the page first; clicking "Ver más" expands code-only repos.
+  const liveDemoGridProjects = useMemo(
+    () => projects.filter((p) => !p.featured && Boolean(p.demoUrl)),
     []
   );
 
-  const filteredProjects = useMemo(() => {
-    if (activeCategory === "All") return nonFlagshipProjects;
-    return projects.filter((p) => p.categories.includes(activeCategory));
-  }, [activeCategory, nonFlagshipProjects]);
+  const repoOnlyProjects = useMemo(
+    () => projects.filter((p) => !p.featured && !p.demoUrl),
+    []
+  );
 
-  const visibleGridProjects =
-    activeCategory === "All" && !showAll
-      ? filteredProjects.slice(0, INITIAL_GRID_COUNT)
-      : filteredProjects;
+  const filteredCategoryProjects = useMemo(() => {
+    if (activeCategory === "All") return [];
+    const matching = projects.filter((p) =>
+      p.categories.includes(activeCategory)
+    );
+    return [
+      ...matching.filter((p) => Boolean(p.demoUrl)),
+      ...matching.filter((p) => !p.demoUrl),
+    ];
+  }, [activeCategory]);
 
-  const hiddenCount =
-    activeCategory === "All"
-      ? Math.max(0, filteredProjects.length - INITIAL_GRID_COUNT)
-      : 0;
+  const liveDemoTotal = useMemo(
+    () => projects.filter((p) => Boolean(p.demoUrl)).length,
+    []
+  );
 
   return (
     <section
@@ -586,17 +591,14 @@ export const ProjectsSection = () => {
 
           <div className="flex flex-wrap justify-center gap-2.5 pt-2">
             <span className="px-3 py-1 rounded-full text-xs font-medium bg-card/85 backdrop-blur-sm border border-border text-muted-foreground">
-              <strong className="text-foreground">{projects.length}</strong>{" "}
-              Featured Builds
+              <strong className="text-foreground">{liveDemoTotal}</strong> Live
+              Demos
             </span>
             <span className="px-3 py-1 rounded-full text-xs font-medium bg-card/85 backdrop-blur-sm border border-border text-muted-foreground">
               <strong className="text-foreground">28</strong> Public GitHub Repos
             </span>
             <span className="px-3 py-1 rounded-full text-xs font-medium bg-card/85 backdrop-blur-sm border border-border text-muted-foreground">
               <strong className="text-foreground">450+</strong> Automated Tests
-            </span>
-            <span className="px-3 py-1 rounded-full text-xs font-medium bg-card/85 backdrop-blur-sm border border-border text-muted-foreground">
-              Live Web Demos &amp; Playable Build
             </span>
           </div>
         </div>
@@ -612,7 +614,7 @@ export const ProjectsSection = () => {
                   type="button"
                   onClick={() => {
                     setActiveCategory(category);
-                    setShowAll(false);
+                    setShowMoreRepos(false);
                   }}
                   className={`inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 whitespace-nowrap cursor-pointer ${
                     isActive
@@ -636,10 +638,10 @@ export const ProjectsSection = () => {
           </div>
         </div>
 
-        {/* Flagship Spotlight (visible on All) */}
+        {/* Flagship Spotlight (compact 2-column showcase on All) */}
         {activeCategory === "All" && flagshipProjects.length > 0 && (
-          <div className="mb-14">
-            <div className="flex items-center justify-between mb-5 px-1">
+          <div className="mb-12 max-w-4xl mx-auto">
+            <div className="flex items-center justify-between mb-4 px-1">
               <h3 className="text-sm font-semibold uppercase tracking-wider text-zinc-900 dark:text-red-400 flex items-center gap-2">
                 <Sparkles size={15} />
                 Latest Flagship Releases
@@ -649,7 +651,7 @@ export const ProjectsSection = () => {
               </span>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-7">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {flagshipProjects.map((project, index) => (
                 <FlagshipCard
                   key={project.id}
@@ -662,53 +664,89 @@ export const ProjectsSection = () => {
           </div>
         )}
 
-        {/* Section divider on All */}
-        {activeCategory === "All" && (
-          <div className="flex items-center gap-4 mb-6 px-1">
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground whitespace-nowrap">
-              More Selected Projects
-            </h3>
-            <div className="h-px flex-1 bg-zinc-900/25 dark:bg-red-500/30" />
-          </div>
-        )}
+        {/* Live Demos Grid (on All) */}
+        {activeCategory === "All" ? (
+          <>
+            <div className="flex items-center gap-4 mb-6 px-1">
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground whitespace-nowrap">
+                Live Demo Projects ({liveDemoGridProjects.length})
+              </h3>
+              <div className="h-px flex-1 bg-zinc-900/25 dark:bg-red-500/30" />
+            </div>
 
-        {/* Projects Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-10">
-          {visibleGridProjects.map((project, index) => (
-            <ProjectCard
-              key={project.id}
-              project={project}
-              index={index}
-              onSelect={setSelectedProject}
-            />
-          ))}
-          {visibleGridProjects.length === 0 && (
-            <p className="col-span-full text-center text-muted-foreground py-8">
-              No projects in this category yet.
-            </p>
-          )}
-        </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-10">
+              {liveDemoGridProjects.map((project, index) => (
+                <ProjectCard
+                  key={project.id}
+                  project={project}
+                  index={index}
+                  onSelect={setSelectedProject}
+                />
+              ))}
+            </div>
 
-        {/* Show More / Less Toggle */}
-        {hiddenCount > 0 && (
-          <div className="text-center mb-14">
-            <button
-              type="button"
-              onClick={() => setShowAll((prev) => !prev)}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-medium bg-card/85 backdrop-blur-sm border border-border hover:border-zinc-900 hover:text-zinc-900 dark:hover:border-red-500 dark:hover:text-red-400 transition-all duration-300 shadow-sm cursor-pointer"
-            >
-              {showAll ? (
-                <>
-                  Show Fewer Projects
-                  <ChevronUp size={16} />
-                </>
-              ) : (
-                <>
-                  Show More Projects (+{hiddenCount})
-                  <ChevronDown size={16} />
-                </>
-              )}
-            </button>
+            {/* Expandable Extra Repositories (Code-only projects shown on click) */}
+            {showMoreRepos && repoOnlyProjects.length > 0 && (
+              <div className="mb-10">
+                <div className="flex items-center gap-4 mb-6 px-1">
+                  <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground whitespace-nowrap">
+                    More Repositories ({repoOnlyProjects.length})
+                  </h3>
+                  <div className="h-px flex-1 bg-zinc-900/25 dark:bg-red-500/30" />
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {repoOnlyProjects.map((project, index) => (
+                    <ProjectCard
+                      key={project.id}
+                      project={project}
+                      index={index}
+                      onSelect={setSelectedProject}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
+
+            {/* Show More Repos Toggle */}
+            {repoOnlyProjects.length > 0 && (
+              <div className="text-center mb-12">
+                <button
+                  type="button"
+                  onClick={() => setShowMoreRepos((prev) => !prev)}
+                  className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-medium bg-card/85 backdrop-blur-sm border border-border hover:border-zinc-900 hover:text-zinc-900 dark:hover:border-red-500 dark:hover:text-red-400 transition-all duration-300 shadow-sm cursor-pointer"
+                >
+                  {showMoreRepos ? (
+                    <>
+                      Show Fewer Repositories
+                      <ChevronUp size={16} />
+                    </>
+                  ) : (
+                    <>
+                      See More Repositories (+{repoOnlyProjects.length})
+                      <ChevronDown size={16} />
+                    </>
+                  )}
+                </button>
+              </div>
+            )}
+          </>
+        ) : (
+          /* Filtered Category Grid (Live Demos sorted first) */
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 mb-12">
+            {filteredCategoryProjects.map((project, index) => (
+              <ProjectCard
+                key={project.id}
+                project={project}
+                index={index}
+                onSelect={setSelectedProject}
+              />
+            ))}
+            {filteredCategoryProjects.length === 0 && (
+              <p className="col-span-full text-center text-muted-foreground py-8">
+                No projects in this category yet.
+              </p>
+            )}
           </div>
         )}
 

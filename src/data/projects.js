@@ -343,30 +343,8 @@ export const projects = [
     githubUrl: "https://github.com/Davidcm2803/luxury-events",
   },
   {
-    id: "game-commerce",
-    index: "11",
-    title: "Game Commerce",
-    subtitle: "Dark-Mode Gaming E-Commerce UI · React & Tailwind",
-    description:
-      "Modern, responsive gaming storefront for PlayStation and Xbox consoles and accessories, featuring a dark UI with PlayStation blue and Xbox neon green accents, live cart drawer, quantity controls, and checkout UI.",
-    image: "/projects/game-commerce.jpg",
-    imageBg: "#0b0f19",
-    imageFit: "cover",
-    language: "JavaScript · React",
-    categories: ["Web & Mobile"],
-    highlights: [
-      "Component-driven React + Vite storefront with dedicated Shop, Product Detail, CartDrawer, and Checkout flows.",
-      "Dark-mode gaming aesthetic (#0B0F19) accented with PlayStation blue and Xbox green micro-interactions.",
-      "Deployed live on Vercel with fast responsive browsing.",
-    ],
-    tags: ["React", "Vite", "Tailwind CSS", "JavaScript"],
-    demoUrl: "https://gaming-store-topaz.vercel.app/",
-    demoLabel: "Live Demo",
-    githubUrl: "https://github.com/Davidcm2803/gaming-store",
-  },
-  {
     id: "cv-optimizer",
-    index: "12",
+    index: "11",
     title: "CV Optimizer AI",
     subtitle: "ATS-Focused Resume Optimizer with RAG Grounding",
     description:
@@ -386,7 +364,7 @@ export const projects = [
   },
   {
     id: "parking-app",
-    index: "13",
+    index: "12",
     title: "ULACIT Parking App",
     subtitle: "University Vehicle Access & Lot Management",
     description:
@@ -405,7 +383,7 @@ export const projects = [
   },
   {
     id: "tourism-app",
-    index: "14",
+    index: "13",
     title: "San José Tourism App",
     subtitle: "E-Commerce Web App · Stripe & Firebase",
     description:
@@ -423,27 +401,8 @@ export const projects = [
     githubUrl: "https://github.com/Davidcm2803/web_project",
   },
   {
-    id: "cube-timer",
-    index: "15",
-    title: "Rubik's Cube Timer",
-    subtitle: "Speedcubing Scrambler & Solve Timer",
-    description:
-      "Interactive web utility for speedcubers that generates random Rubik's Cube scrambles and tracks solve times with clean keyboard timing.",
-    image: "/projects/cube.jpg",
-    language: "JavaScript",
-    categories: ["Web & Mobile"],
-    highlights: [
-      "Generates random scramble sequences and records solve durations right in the browser.",
-      "Lightweight HTML/CSS/JavaScript app deployed live on Vercel.",
-    ],
-    tags: ["HTML", "CSS", "JavaScript"],
-    demoUrl: "https://cube-timer-lyart.vercel.app/",
-    demoLabel: "Live Demo",
-    githubUrl: "https://github.com/Davidcm2803/Cube-timer",
-  },
-  {
     id: "bus-tour-java",
-    index: "16",
+    index: "14",
     title: "San José Bus Tour (Java)",
     subtitle: "Multithreaded Concurrency Simulation · Java Swing",
     description:
@@ -460,7 +419,7 @@ export const projects = [
   },
   {
     id: "todo-list",
-    index: "17",
+    index: "15",
     title: "Mobile Todo List",
     subtitle: "Mobile-First Task Manager",
     description:
@@ -479,7 +438,7 @@ export const projects = [
   },
   {
     id: "snake-game",
-    index: "18",
+    index: "16",
     title: "Snake Arcade",
     subtitle: "Desktop Arcade Game · Python & Tkinter",
     description:
@@ -496,7 +455,7 @@ export const projects = [
   },
   {
     id: "python-projects",
-    index: "19",
+    index: "17",
     title: "Python Automation Suite",
     subtitle: "Scripting, Data Processing & Algorithms",
     description:
