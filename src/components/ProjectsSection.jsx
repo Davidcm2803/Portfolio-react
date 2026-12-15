@@ -48,7 +48,6 @@ const ProjectModal = ({ project, onClose }) => {
         style={{ animation: "modalIn 0.22s ease-out both" }}
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Close button */}
         <button
           type="button"
           onClick={onClose}
@@ -58,7 +57,6 @@ const ProjectModal = ({ project, onClose }) => {
           <X size={18} />
         </button>
 
-        {/* Media header */}
         <div
           className="relative w-full aspect-[16/9] max-h-72 overflow-hidden border-b border-border flex items-center justify-center"
           style={{ backgroundColor: project.imageBg || undefined }}
@@ -67,7 +65,9 @@ const ProjectModal = ({ project, onClose }) => {
             src={project.image}
             alt={project.title}
             className={`w-full h-full ${
-              project.imageFit === "contain" ? "object-contain p-2" : "object-cover"
+              project.imageFit === "contain"
+                ? "object-contain p-3"
+                : "object-cover"
             }`}
             style={
               project.isPixelArt ? { imageRendering: "pixelated" } : undefined
@@ -87,7 +87,6 @@ const ProjectModal = ({ project, onClose }) => {
           </div>
         </div>
 
-        {/* Body */}
         <div className="p-6 sm:p-8 space-y-6">
           <div className="space-y-1.5">
             <h3
@@ -120,11 +119,33 @@ const ProjectModal = ({ project, onClose }) => {
             {project.description}
           </p>
 
+          {project.secondaryImage && (
+            <figure className="space-y-2">
+              <div className="rounded-xl overflow-hidden border border-border bg-black/40 p-2">
+                <img
+                  src={project.secondaryImage}
+                  alt={project.secondaryImageCaption || project.title}
+                  className="w-full h-auto object-contain rounded-lg"
+                  style={
+                    project.isPixelArt
+                      ? { imageRendering: "pixelated" }
+                      : undefined
+                  }
+                />
+              </div>
+              {project.secondaryImageCaption && (
+                <figcaption className="text-xs text-muted-foreground">
+                  {project.secondaryImageCaption}
+                </figcaption>
+              )}
+            </figure>
+          )}
+
           {project.highlights && project.highlights.length > 0 && (
             <div className="space-y-3">
               <h4 className="text-sm font-semibold uppercase tracking-wider text-foreground flex items-center gap-2">
                 <Layers size={15} className="text-primary" />
-                Architecture & Engineering Highlights
+                Architecture &amp; Engineering Highlights
               </h4>
               <ul className="space-y-2.5">
                 {project.highlights.map((item) => (
@@ -143,7 +164,6 @@ const ProjectModal = ({ project, onClose }) => {
             </div>
           )}
 
-          {/* Full Tech Stack */}
           <div className="space-y-2.5">
             <h4 className="text-sm font-semibold uppercase tracking-wider text-foreground flex items-center gap-2">
               <Code2 size={15} className="text-primary" />
@@ -161,7 +181,6 @@ const ProjectModal = ({ project, onClose }) => {
             </div>
           </div>
 
-          {/* CTA footer */}
           <div className="flex flex-col sm:flex-row gap-3 pt-2 border-t border-border">
             {project.demoUrl && (
               <a
@@ -170,7 +189,11 @@ const ProjectModal = ({ project, onClose }) => {
                 rel="noopener noreferrer"
                 className="flex-1 inline-flex items-center justify-center gap-2 px-5 py-2.5 text-sm font-semibold bg-primary text-white rounded-xl shadow-sm hover:opacity-90 transition-all"
               >
-                {isGameDemo ? <Gamepad2 size={17} /> : <ExternalLink size={16} />}
+                {isGameDemo ? (
+                  <Gamepad2 size={17} />
+                ) : (
+                  <ExternalLink size={16} />
+                )}
                 {project.demoLabel || "Live Demo"}
               </a>
             )}
@@ -203,12 +226,11 @@ const FlagshipCard = ({ project, index, onSelect }) => {
     <article
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="group relative bg-card rounded-2xl overflow-hidden border border-border hover:border-primary/50 shadow-lg hover:shadow-2xl hover:shadow-primary/10 transition-all duration-500 hover:-translate-y-1 flex flex-col text-left"
+      className="group relative bg-card/90 backdrop-blur-md rounded-2xl overflow-hidden border border-zinc-900/20 hover:border-zinc-900/65 dark:border-red-500/25 dark:hover:border-red-500/65 shadow-lg hover:shadow-2xl hover:shadow-zinc-900/15 dark:hover:shadow-red-600/15 transition-all duration-500 hover:-translate-y-1 flex flex-col text-left"
       style={{
         animation: `fadeInUp 0.55s ease-out ${index * 0.1}s both`,
       }}
     >
-      {/* Image Showcase */}
       <button
         type="button"
         onClick={() => onSelect(project)}
@@ -229,10 +251,8 @@ const FlagshipCard = ({ project, index, onSelect }) => {
           }
         />
 
-        {/* Subtle bottom gradient for polish */}
         <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/60 via-black/15 to-transparent pointer-events-none" />
 
-        {/* Top Badges */}
         <div className="absolute top-3.5 left-3.5 flex items-center gap-2">
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-primary text-white shadow-md">
             <Sparkles size={12} />
@@ -244,14 +264,12 @@ const FlagshipCard = ({ project, index, onSelect }) => {
           {project.language}
         </span>
 
-        {/* Hover inspect pill */}
         <span className="absolute bottom-3 right-3 inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-black/70 text-white border border-white/15 backdrop-blur-md opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-300">
           <Layers size={12} />
-          Architecture & Highlights
+          Architecture &amp; Highlights
         </span>
       </button>
 
-      {/* Card Content */}
       <div className="p-6 flex flex-col flex-1 gap-4">
         <div className="space-y-1">
           <button
@@ -268,7 +286,6 @@ const FlagshipCard = ({ project, index, onSelect }) => {
           </p>
         </div>
 
-        {/* Key Metric Pills */}
         {project.metrics && (
           <div className="flex flex-wrap gap-2">
             {project.metrics.map((metric) => (
@@ -286,7 +303,6 @@ const FlagshipCard = ({ project, index, onSelect }) => {
           {project.description}
         </p>
 
-        {/* Tech Tags */}
         <div className="flex flex-wrap gap-1.5">
           {visibleTags.map((tag) => (
             <span
@@ -309,7 +325,6 @@ const FlagshipCard = ({ project, index, onSelect }) => {
 
         <div className="flex-1" />
 
-        {/* Actions */}
         <div className="flex flex-wrap gap-2.5 pt-2">
           {project.demoUrl && (
             <a
@@ -318,7 +333,11 @@ const FlagshipCard = ({ project, index, onSelect }) => {
               rel="noopener noreferrer"
               className="flex-1 min-w-[130px] inline-flex items-center justify-center gap-1.5 px-4 py-2.5 text-sm font-semibold bg-primary text-white rounded-xl shadow-sm hover:opacity-90 hover:scale-[1.01] transition-all duration-300"
             >
-              {isGameDemo ? <Gamepad2 size={16} /> : <ExternalLink size={15} />}
+              {isGameDemo ? (
+                <Gamepad2 size={16} />
+              ) : (
+                <ExternalLink size={15} />
+              )}
               {project.demoLabel || "Live Demo"}
             </a>
           )}
@@ -343,10 +362,9 @@ const FlagshipCard = ({ project, index, onSelect }) => {
           </button>
         </div>
 
-        {/* Bottom Progress Indicator */}
         <div className="h-0.5 w-full bg-border rounded-full overflow-hidden">
           <div
-            className="h-full rounded-full bg-primary transition-all duration-700 ease-out"
+            className="h-full rounded-full bg-zinc-900 dark:bg-red-500 transition-all duration-700 ease-out"
             style={{ width: hovered ? "100%" : "0%" }}
           />
         </div>
@@ -366,12 +384,11 @@ const ProjectCard = ({ project, index, onSelect }) => {
     <article
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
-      className="group bg-card rounded-xl overflow-hidden border border-border hover:border-primary/40 shadow-md hover:shadow-xl transition-all duration-500 hover:-translate-y-1 relative flex flex-col text-left"
+      className="group bg-card/90 backdrop-blur-md rounded-xl overflow-hidden border border-zinc-900/15 hover:border-zinc-900/55 dark:border-red-500/20 dark:hover:border-red-500/55 shadow-md hover:shadow-xl hover:shadow-zinc-900/10 dark:hover:shadow-red-600/10 transition-all duration-500 hover:-translate-y-1 relative flex flex-col text-left"
       style={{
         animation: `fadeInUp 0.5s ease-out ${Math.min(index, 5) * 0.07}s both`,
       }}
     >
-      {/* Image Container */}
       <button
         type="button"
         onClick={() => onSelect(project)}
@@ -384,7 +401,7 @@ const ProjectCard = ({ project, index, onSelect }) => {
           loading="lazy"
           className={`w-full h-full transition-transform duration-700 group-hover:scale-105 ${
             project.imageFit === "contain"
-              ? "object-contain p-1.5"
+              ? "object-contain p-3"
               : "object-cover"
           }`}
           style={
@@ -404,7 +421,6 @@ const ProjectCard = ({ project, index, onSelect }) => {
         </span>
       </button>
 
-      {/* Project Info */}
       <div className="p-5 flex flex-col flex-1 gap-3">
         <div className="space-y-0.5">
           <button
@@ -427,7 +443,6 @@ const ProjectCard = ({ project, index, onSelect }) => {
           {project.description}
         </p>
 
-        {/* Tags */}
         <div className="flex flex-wrap gap-1.5">
           {visibleTags.map((tag) => (
             <span
@@ -448,10 +463,8 @@ const ProjectCard = ({ project, index, onSelect }) => {
           )}
         </div>
 
-        {/* Spacer */}
         <div className="flex-1" />
 
-        {/* Action buttons */}
         <div className="flex gap-2 pt-1">
           {project.demoUrl && (
             <a
@@ -460,7 +473,11 @@ const ProjectCard = ({ project, index, onSelect }) => {
               rel="noopener noreferrer"
               className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium bg-primary text-white rounded-lg shadow-sm hover:opacity-90 hover:scale-[1.02] transition-all duration-300"
             >
-              {isGameDemo ? <Gamepad2 size={15} /> : <ExternalLink size={15} />}
+              {isGameDemo ? (
+                <Gamepad2 size={15} />
+              ) : (
+                <ExternalLink size={15} />
+              )}
               {project.demoLabel || "Live Demo"}
             </a>
           )}
@@ -469,9 +486,7 @@ const ProjectCard = ({ project, index, onSelect }) => {
               href={project.githubUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className={`inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium border border-border rounded-lg hover:border-primary hover:bg-primary/10 hover:scale-[1.02] transition-all duration-300 ${
-                project.demoUrl ? "flex-1" : "flex-1"
-              }`}
+              className="flex-1 inline-flex items-center justify-center gap-1.5 px-3 py-2 text-xs sm:text-sm font-medium border border-border rounded-lg hover:border-primary hover:bg-primary/10 hover:scale-[1.02] transition-all duration-300"
             >
               <Github size={15} />
               GitHub
@@ -488,10 +503,9 @@ const ProjectCard = ({ project, index, onSelect }) => {
           </button>
         </div>
 
-        {/* Progress bar indicator */}
         <div className="h-0.5 w-full bg-border rounded-full overflow-hidden">
           <div
-            className="h-full rounded-full bg-primary transition-all duration-700 ease-out"
+            className="h-full rounded-full bg-zinc-900 dark:bg-red-500 transition-all duration-700 ease-out"
             style={{ width: hovered ? "100%" : "0%" }}
           />
         </div>
@@ -539,11 +553,24 @@ export const ProjectsSection = () => {
       : 0;
 
   return (
-    <section id="projects" className="py-24 px-4 relative">
-      <div className="container mx-auto max-w-6xl">
+    <section
+      id="projects"
+      className="py-24 px-4 relative overflow-hidden"
+    >
+      {/* Subtle section boundary hairlines (Red in Dark, Black in Light) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-zinc-900/40 dark:via-red-600/70 to-transparent"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-zinc-900/40 dark:via-red-600/70 to-transparent"
+      />
+
+      <div className="container mx-auto max-w-6xl relative z-10">
         {/* Header */}
         <div className="text-center mb-10 space-y-4">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-primary/10 border border-primary/25 text-primary text-xs font-semibold tracking-wide uppercase">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-zinc-900/10 border border-zinc-900/30 text-zinc-900 dark:bg-red-500/12 dark:border-red-500/35 dark:text-red-400 text-xs font-semibold tracking-wide uppercase backdrop-blur-sm">
             <Sparkles size={13} />
             GitHub Engineering Showcase
           </div>
@@ -557,19 +584,18 @@ export const ProjectsSection = () => {
             architectures, security tooling, and C# / Godot game engineering
           </p>
 
-          {/* Compact Engineering Highlights Bar */}
           <div className="flex flex-wrap justify-center gap-2.5 pt-2">
-            <span className="px-3 py-1 rounded-full text-xs font-medium bg-card border border-border text-muted-foreground">
+            <span className="px-3 py-1 rounded-full text-xs font-medium bg-card/85 backdrop-blur-sm border border-border text-muted-foreground">
               <strong className="text-foreground">{projects.length}</strong>{" "}
               Featured Builds
             </span>
-            <span className="px-3 py-1 rounded-full text-xs font-medium bg-card border border-border text-muted-foreground">
+            <span className="px-3 py-1 rounded-full text-xs font-medium bg-card/85 backdrop-blur-sm border border-border text-muted-foreground">
               <strong className="text-foreground">28</strong> Public GitHub Repos
             </span>
-            <span className="px-3 py-1 rounded-full text-xs font-medium bg-card border border-border text-muted-foreground">
+            <span className="px-3 py-1 rounded-full text-xs font-medium bg-card/85 backdrop-blur-sm border border-border text-muted-foreground">
               <strong className="text-foreground">450+</strong> Automated Tests
             </span>
-            <span className="px-3 py-1 rounded-full text-xs font-medium bg-card border border-border text-muted-foreground">
+            <span className="px-3 py-1 rounded-full text-xs font-medium bg-card/85 backdrop-blur-sm border border-border text-muted-foreground">
               Live Web Demos &amp; Playable Build
             </span>
           </div>
@@ -577,7 +603,7 @@ export const ProjectsSection = () => {
 
         {/* Category filter */}
         <div className="flex justify-center mb-12 px-2">
-          <div className="flex flex-wrap justify-center gap-2 bg-card rounded-2xl p-2 border border-border shadow-sm max-w-full">
+          <div className="flex flex-wrap justify-center gap-2 bg-card/85 backdrop-blur-md rounded-2xl p-2 border border-zinc-900/20 dark:border-red-500/25 shadow-sm max-w-full">
             {PROJECT_CATEGORIES.map((category) => {
               const isActive = activeCategory === category;
               return (
@@ -614,8 +640,8 @@ export const ProjectsSection = () => {
         {activeCategory === "All" && flagshipProjects.length > 0 && (
           <div className="mb-14">
             <div className="flex items-center justify-between mb-5 px-1">
-              <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-2">
-                <Sparkles size={15} className="text-primary" />
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-zinc-900 dark:text-red-400 flex items-center gap-2">
+                <Sparkles size={15} />
                 Latest Flagship Releases
               </h3>
               <span className="text-xs text-muted-foreground hidden sm:inline">
@@ -642,7 +668,7 @@ export const ProjectsSection = () => {
             <h3 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground whitespace-nowrap">
               More Selected Projects
             </h3>
-            <div className="h-px flex-1 bg-border" />
+            <div className="h-px flex-1 bg-zinc-900/25 dark:bg-red-500/30" />
           </div>
         )}
 
@@ -669,7 +695,7 @@ export const ProjectsSection = () => {
             <button
               type="button"
               onClick={() => setShowAll((prev) => !prev)}
-              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-medium bg-card border border-border hover:border-primary hover:text-primary transition-all duration-300 shadow-sm cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-2.5 rounded-full text-sm font-medium bg-card/85 backdrop-blur-sm border border-border hover:border-zinc-900 hover:text-zinc-900 dark:hover:border-red-500 dark:hover:text-red-400 transition-all duration-300 shadow-sm cursor-pointer"
             >
               {showAll ? (
                 <>
@@ -704,7 +730,6 @@ export const ProjectsSection = () => {
         </div>
       </div>
 
-      {/* Interactive Architecture Modal */}
       <ProjectModal
         project={selectedProject}
         onClose={() => setSelectedProject(null)}

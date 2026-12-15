@@ -1,5 +1,4 @@
-import { Briefcase, Code, User, Wrench, GraduationCap, Bot } from "lucide-react";
-import { Download } from "lucide-react";
+import { User, Wrench, GraduationCap, Bot, Download } from "lucide-react";
 
 export const AboutMe = () => {
   return (
@@ -25,15 +24,14 @@ export const AboutMe = () => {
             </p>
 
             <p className="text-muted-foreground text-sm sm:text-base">
-              Recently focused on applying AI (Gemini, LLM chatbots,
-              retrieval-augmented generation) to solve back-office problems at
-              scale: document intelligence with OCR (Tesseract), workflow
-              automation with Python and FastAPI, vector search with Weaviate
-              and MongoDB Atlas, and serverless deployments on AWS (Lambda, API
-              Gateway, S3, CloudFront) provisioned with Terraform. Comfortable
-              across the stack in Python, Java, C#, JavaScript, SQL, React, and
-              Tailwind CSS, and passionate about turning ambiguous operational
-              problems into reliable, automated systems.
+              Recently focused on applying AI (Gemini, on-device LLMs with
+              LiteRT-LM, dual RAG copilots) to solve real operational problems
+              at scale: document intelligence with Tesseract OCR, full-stack
+              APIs with Python, FastAPI, PostgreSQL 16, Redis, and React 19,
+              vector search with Qdrant, Weaviate, and MongoDB Atlas,
+              serverless AWS deployments (Lambda, API Gateway, S3, CloudFront)
+              provisioned with Terraform, plus C#/.NET 9, Flutter, Java, and
+              Godot 4.7 WebAssembly backed by automated CI test suites.
             </p>
 
             <div className="flex flex-col sm:flex-row gap-4 pt-4 justify-center">
@@ -55,7 +53,7 @@ export const AboutMe = () => {
 
           <div className="grid grid-cols-1 gap-5 sm:gap-6 w-full">
             {/* Equifax - AI & Automation */}
-            <div className="relative group bg-gradient-to-br from-background to-background/50 rounded-2xl p-4 sm:p-6 shadow-lg hover:shadow-2xl transition-all duration-500 border border-border/50 hover:border-primary/30 overflow-hidden">
+            <div className="relative group bg-card/88 backdrop-blur-md rounded-2xl p-4 sm:p-6 shadow-lg hover:shadow-2xl transition-all duration-500 border border-border/60 hover:border-primary/40 overflow-hidden">
               <div className="absolute top-4 right-4">
                 <div className="relative">
                   <div className="w-2.5 h-2.5 bg-emerald-500 rounded-full animate-pulse"></div>
@@ -88,7 +86,7 @@ export const AboutMe = () => {
             </div>
 
             {/* Shyft Global Services */}
-            <div className="relative group bg-gradient-to-br from-background to-background/50 rounded-2xl p-4 sm:p-6 shadow-lg hover:shadow-2xl transition-all duration-500 border border-border/50 hover:border-primary/30 overflow-hidden">
+            <div className="relative group bg-card/88 backdrop-blur-md rounded-2xl p-4 sm:p-6 shadow-lg hover:shadow-2xl transition-all duration-500 border border-border/60 hover:border-primary/40 overflow-hidden">
               <div className="flex items-start gap-3 sm:gap-4">
                 <div className="p-2.5 sm:p-3 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-500 group-hover:scale-110 transition-transform duration-300 shrink-0">
                   <Wrench className="h-5 w-5 sm:h-6 sm:w-6 text-white" />
@@ -112,7 +110,7 @@ export const AboutMe = () => {
             </div>
 
             {/* Amazon CRC */}
-            <div className="relative group bg-gradient-to-br from-background to-background/50 rounded-2xl p-4 sm:p-6 shadow-lg hover:shadow-2xl transition-all duration-500 border border-border/50 hover:border-primary/30 overflow-hidden">
+            <div className="relative group bg-card/88 backdrop-blur-md rounded-2xl p-4 sm:p-6 shadow-lg hover:shadow-2xl transition-all duration-500 border border-border/60 hover:border-primary/40 overflow-hidden">
               <div className="flex items-start gap-3 sm:gap-4">
                 <div className="p-2.5 sm:p-3 rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 group-hover:scale-110 transition-transform duration-300 shrink-0">
                   <User className="h-5 w-5 sm:h-6 sm:w-6 text-white" />
@@ -135,7 +133,7 @@ export const AboutMe = () => {
             </div>
 
             {/* Academic Background */}
-            <div className="relative group bg-gradient-to-br from-background to-background/50 rounded-2xl p-4 sm:p-6 shadow-lg hover:shadow-2xl transition-all duration-500 border border-border/50 hover:border-primary/30 overflow-hidden">
+            <div className="relative group bg-card/88 backdrop-blur-md rounded-2xl p-4 sm:p-6 shadow-lg hover:shadow-2xl transition-all duration-500 border border-border/60 hover:border-primary/40 overflow-hidden">
               <div className="flex items-start gap-3 sm:gap-4">
                 <div className="p-2.5 sm:p-3 rounded-xl bg-gradient-to-br from-blue-500 to-purple-500 group-hover:scale-110 transition-transform duration-300 shrink-0">
                   <GraduationCap className="h-5 w-5 sm:h-6 sm:w-6 text-white" />

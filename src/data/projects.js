@@ -4,15 +4,16 @@ export const PROJECT_CATEGORIES = [
   "Full-Stack & Cloud",
   "C# & .NET",
   "Game Dev",
-  "Web & Tools",
+  "Web & Mobile",
 ];
 
 export const projects = [
   {
     id: "pharmasphere",
+    index: "01",
     title: "PharmaSphere",
     subtitle: "Full-Stack Pharmacy ERP · E-Commerce · Dual RAG Copilot",
-    badge: "New · Flagship",
+    badge: "Flagship · 2026",
     featured: true,
     description:
       "Production-hardened full-stack platform for operating a multi-branch pharmacy chain: pairs a customer e-commerce storefront and prescription workflow with a multi-branch ERP/POS (FEFO lot inventory) and two role-isolated RAG AI copilots over Qdrant and PostgreSQL 16.",
@@ -23,9 +24,9 @@ export const projects = [
     categories: ["AI & RAG", "Full-Stack & Cloud"],
     metrics: ["Dual RAG Copilots", "450+ Pytest Tests", "PostgreSQL 16 + Qdrant"],
     highlights: [
-      "Dual role-isolated AI Copilots powered by Qdrant (intfloat/multilingual-e5-small): Javier for staff/admin with live DB analytics, STT/TTS hands-free voice, and one-time JWT + atomic Redis/Postgres action locks; Sofía for customers with pre-LLM emergency triage and 0.82 anti-hallucination gating.",
+      "Dual role-isolated AI Copilots on Qdrant (intfloat/multilingual-e5-small): Javier for staff/admin with live DB analytics, STT/TTS hands-free voice, and one-time JWT + atomic Redis/Postgres action locks; Sofía for customers with pre-LLM emergency triage and 0.82 anti-hallucination gating.",
       "Multi-branch ERP & POS: FEFO batch/expiry tracking, transactional counter sales using SELECT ... FOR UPDATE, supplier purchasing, restock forecasting, and CSV analytics exports.",
-      "Customer E-Commerce: searchable catalog with filters, persistent cart, pickup branch selection, and medical prescription uploads (PDF/JPG/PNG) validated via magic bytes and sandboxed CSP downloads.",
+      "Customer E-Commerce: searchable catalog with filters, persistent cart, branch pickup checkout, and medical prescription uploads (PDF/JPG/PNG) validated via magic bytes and sandboxed CSP downloads.",
       "Production security hardening: HttpOnly SameSite=Lax cookies, JWT jti revocation, isolated rate-limit Redis instance, non-root Docker container, separate audit database via postgres_fdw, and GitHub Actions CI.",
     ],
     tags: [
@@ -49,13 +50,16 @@ export const projects = [
   },
   {
     id: "one-thunder",
+    index: "02",
     title: "One Thunder",
     subtitle: "2D Pixel-Art Action Combat Game · Godot 4.7 Mono / C#",
-    badge: "New · Flagship",
+    badge: "Flagship · 2026",
     featured: true,
     description:
       "2D pixel-art melee action game built with Godot 4.7 (.NET / C#), featuring Sekiro-style frame-accurate parrying, posture breaks, side-swap pull combos, i-frame dashing, modular OOP enemy AI, Souls-like shrine persistence across 7 biomes, and a playable WebAssembly browser build.",
     image: "/projects/one-thunder.gif",
+    secondaryImage: "/projects/one-thunder-biomes.png",
+    secondaryImageCaption: "7 handcrafted playable biomes from the repository",
     imageBg: "#1b1429",
     imageFit: "contain",
     isPixelArt: true,
@@ -83,12 +87,48 @@ export const projects = [
     githubUrl: "https://github.com/Davidcm2803/Godot-CS-game",
   },
   {
+    id: "axel-agent",
+    index: "03",
+    title: "Axel Agent",
+    subtitle: "On-Device AI Voice Assistant & Smart Notebook · Flutter / Gemma 4",
+    badge: "Edge AI · Mobile",
+    description:
+      "Offline-first Android personal voice assistant and NotebookLM-style knowledge base built with Flutter/Dart, running Gemma 4 E4B locally on-device via LiteRT-LM with Spanish STT/TTS streaming, PDF/DOCX Isolate extraction, and local RAG over personal notes.",
+    image: "/projects/axel-agent.jpg",
+    imageBg: "#0a0a0c",
+    imageFit: "cover",
+    language: "Dart · Flutter",
+    categories: ["AI & RAG", "Web & Mobile"],
+    metrics: ["Gemma 4 On-Device", "LiteRT-LM Offline", "Voice STT/TTS + RAG"],
+    highlights: [
+      "Runs Gemma 4 E4B completely offline on Android via the LiteRT-LM runtime (GPU with CPU fallback, 4096-token context budget and modular compact persona).",
+      "End-to-end voice interaction: es-CR speech-to-text auto-send paired with sentence-by-sentence streaming TTS that strips markdown before speaking.",
+      "NotebookLM-inspired local knowledge vault: atomic JSON entries synced via Syncthing, Isolate-powered PDF/DOCX/TXT/MD document importer, and cited RAG source retrieval.",
+      "Dark comic-book mobile UI with halftone textures, custom ComicPanel theme, and extensible function-calling ToolRegistry architecture.",
+    ],
+    tags: [
+      "Flutter",
+      "Dart",
+      "Kotlin",
+      "Gemma 4",
+      "LiteRT-LM",
+      "On-Device AI",
+      "RAG",
+      "STT / TTS",
+      "Android",
+    ],
+    githubUrl: "https://github.com/Davidcm2803/Voice_Agent_Flutter",
+  },
+  {
     id: "waf-code-tester",
+    index: "04",
     title: "WAF Code Tester",
     subtitle: "AI-Assisted SAST & RAG Remediation Platform",
     description:
       "Application security platform that clones GitHub repositories or ingests local source code to run static security analysis (Bandit & Semgrep-style rules), paired with a RAG-powered LLM chatbot for codebase-grounded remediation guidance.",
-    image: "/projects/QA.png",
+    image: "/projects/waf-dashboard.jpg",
+    imageBg: "#0f0f0f",
+    imageFit: "cover",
     language: "Python · React",
     categories: ["AI & RAG", "Full-Stack & Cloud"],
     metrics: ["SAST + RAG", "FastAPI + Motor", "JWT & OAuth"],
@@ -119,11 +159,14 @@ export const projects = [
   },
   {
     id: "506tracker-cloud",
+    index: "05",
     title: "506Tracker Cloud",
     subtitle: "Serverless Cloud-Native Bus Tracking on AWS",
     description:
       "Serverless, cloud-native bus-tracking and ticketing platform for Costa Rica: FastAPI running on AWS Lambda behind API Gateway, a React SPA served via S3 + CloudFront, MongoDB Atlas, Firebase Auth, Stripe checkout, and Terraform IaC.",
-    image: "/projects/bus.jpg",
+    image: "/projects/506tracker.jpg",
+    imageBg: "#0f172a",
+    imageFit: "cover",
     language: "Python · AWS",
     categories: ["Full-Stack & Cloud"],
     metrics: ["AWS Serverless", "Terraform IaC", "Stripe + Firebase"],
@@ -153,11 +196,14 @@ export const projects = [
   },
   {
     id: "qhit-quiz",
+    index: "06",
     title: "QHIT Quiz",
     subtitle: "AI-Driven Live Quiz Platform · RAG & WebSockets",
     description:
       "AI-driven educational quiz platform built around a RAG pipeline: teachers author quizzes generated directly from source study material while students compete live over WebSockets across two role-based experiences.",
-    image: "/projects/quiz.jpg",
+    image: "/projects/qhit-classroom.png",
+    imageBg: "#2e6f5c",
+    imageFit: "cover",
     language: "Python · React",
     categories: ["AI & RAG", "Full-Stack & Cloud"],
     metrics: ["RAG Generation", "Live WebSockets", "Scrum Delivery"],
@@ -183,11 +229,14 @@ export const projects = [
   },
   {
     id: "chatbox-ai",
+    index: "07",
     title: "Chatbox AI — Literary RAG",
     subtitle: "Zero-Hallucination Vector Search Assistant",
     description:
       "Retrieval-Augmented Generation assistant that answers questions strictly from a curated Project Gutenberg literary library (Don Quijote, El Príncipe, La Ilíada) using Weaviate vector search to eliminate hallucinations.",
-    image: "/projects/bot-literario.png",
+    image: "/projects/chatbox-rag.jpg",
+    imageBg: "#111113",
+    imageFit: "cover",
     language: "Python · React",
     categories: ["AI & RAG", "Full-Stack & Cloud"],
     metrics: ["Weaviate Vector DB", "Grounded RAG", "Flask + React"],
@@ -213,11 +262,14 @@ export const projects = [
   },
   {
     id: "shoey",
+    index: "08",
     title: "Shoey — Sneaker E-Commerce",
     subtitle: "ASP.NET MVC 5 · Entity Framework 6 · SQL Server",
     description:
       "Full-featured online sneaker store built with ASP.NET MVC 5 (.NET Framework 4.7), Entity Framework 6 (Database First / EDMX), Bootstrap 5, and SQL Server for catalog browsing, shopping cart, orders, and user management.",
     image: "/projects/sneaker.jpg",
+    imageBg: "#f5f5f4",
+    imageFit: "contain",
     language: "C# · .NET",
     categories: ["Full-Stack & Cloud", "C# & .NET"],
     metrics: ["ASP.NET MVC 5", "EF6 + SQL Server", "Live Hosted"],
@@ -240,11 +292,14 @@ export const projects = [
   },
   {
     id: "bet506",
+    index: "09",
     title: "Bet506 — Sports Betting Platform",
     subtitle: "ASP.NET Core (.NET 9) · Live Sports API · MySQL",
     description:
       "Dynamic sports betting web application built with ASP.NET Core Razor Pages (.NET 9), consuming live match data from TheSportsDB REST API on a C# and MySQL backend verified end-to-end with Postman.",
-    image: "/projects/apuestas.jpg",
+    image: "/projects/bet506-logo.png",
+    imageBg: "#0a1628",
+    imageFit: "contain",
     language: "C# · .NET 9",
     categories: ["Full-Stack & Cloud", "C# & .NET"],
     metrics: [".NET 9 Core", "TheSportsDB API", "MySQL + AWS"],
@@ -266,12 +321,59 @@ export const projects = [
     githubUrl: "https://github.com/Davidcm2803/Proyecto_Apuestas",
   },
   {
+    id: "maison-prive",
+    index: "10",
+    title: "Maison Privé",
+    subtitle: "White Luxury Event Web Application · React & Framer Motion",
+    description:
+      "Editorial luxury event web experience built with React, Vite, Tailwind CSS, and Framer Motion, featuring a minimalist White Luxury palette, asymmetric editorial layouts, masonry gallery transitions, and auto-advancing testimonials.",
+    image: "/projects/maison-prive.jpg",
+    imageBg: "#f5f5f4",
+    imageFit: "cover",
+    language: "JavaScript · React",
+    categories: ["Web & Mobile"],
+    highlights: [
+      "Editorial 'White Luxury' design system pairing Playfair Display serif typography with Inter and glassmorphism sticky navigation.",
+      "Viewport-triggered Framer Motion animations, masonry gallery grayscale-to-color hover effects, and auto-advancing testimonial slider.",
+      "Fully responsive component architecture deployed live on Vercel.",
+    ],
+    tags: ["React", "Vite", "Tailwind CSS", "Framer Motion", "JavaScript"],
+    demoUrl: "https://luxury-events-ten.vercel.app/",
+    demoLabel: "Live Demo",
+    githubUrl: "https://github.com/Davidcm2803/luxury-events",
+  },
+  {
+    id: "game-commerce",
+    index: "11",
+    title: "Game Commerce",
+    subtitle: "Dark-Mode Gaming E-Commerce UI · React & Tailwind",
+    description:
+      "Modern, responsive gaming storefront for PlayStation and Xbox consoles and accessories, featuring a dark UI with PlayStation blue and Xbox neon green accents, live cart drawer, quantity controls, and checkout UI.",
+    image: "/projects/game-commerce.jpg",
+    imageBg: "#0b0f19",
+    imageFit: "cover",
+    language: "JavaScript · React",
+    categories: ["Web & Mobile"],
+    highlights: [
+      "Component-driven React + Vite storefront with dedicated Shop, Product Detail, CartDrawer, and Checkout flows.",
+      "Dark-mode gaming aesthetic (#0B0F19) accented with PlayStation blue and Xbox green micro-interactions.",
+      "Deployed live on Vercel with fast responsive browsing.",
+    ],
+    tags: ["React", "Vite", "Tailwind CSS", "JavaScript"],
+    demoUrl: "https://gaming-store-topaz.vercel.app/",
+    demoLabel: "Live Demo",
+    githubUrl: "https://github.com/Davidcm2803/gaming-store",
+  },
+  {
     id: "cv-optimizer",
+    index: "12",
     title: "CV Optimizer AI",
     subtitle: "ATS-Focused Resume Optimizer with RAG Grounding",
     description:
       "AI-powered resume optimizer that rewrites and restructures CVs to pass ATS screening, using a RAG pipeline to keep every LLM suggestion grounded in the candidate's real background.",
-    image: "/projects/cv-optimizer.jpg",
+    image: "/projects/cv-optimizer-ui.jpg",
+    imageBg: "#0c0f14",
+    imageFit: "cover",
     language: "Python · React",
     categories: ["AI & RAG"],
     highlights: [
@@ -284,11 +386,14 @@ export const projects = [
   },
   {
     id: "parking-app",
+    index: "13",
     title: "ULACIT Parking App",
     subtitle: "University Vehicle Access & Lot Management",
     description:
       "University parking management system built with .NET MVC, C#, and MySQL to control vehicle entry/exit, monitor lot capacity, and streamline campus parking operations.",
-    image: "/projects/Parqueo.png",
+    image: "/projects/ulacit-parking.jpg",
+    imageBg: "#111827",
+    imageFit: "cover",
     language: "C# · .NET",
     categories: ["Full-Stack & Cloud", "C# & .NET"],
     highlights: [
@@ -300,13 +405,14 @@ export const projects = [
   },
   {
     id: "tourism-app",
+    index: "14",
     title: "San José Tourism App",
     subtitle: "E-Commerce Web App · Stripe & Firebase",
     description:
       "Tourism e-commerce web app for San José, Costa Rica with integrated online checkout powered by Stripe and real-time data persistence on Firebase.",
     image: "/projects/turismo.png",
     language: "JavaScript",
-    categories: ["Full-Stack & Cloud", "Web & Tools"],
+    categories: ["Full-Stack & Cloud", "Web & Mobile"],
     highlights: [
       "Online booking and payment flow integrated with Stripe.",
       "Real-time database storage via Firebase with a responsive HTML/CSS/JavaScript frontend.",
@@ -317,14 +423,51 @@ export const projects = [
     githubUrl: "https://github.com/Davidcm2803/web_project",
   },
   {
+    id: "cube-timer",
+    index: "15",
+    title: "Rubik's Cube Timer",
+    subtitle: "Speedcubing Scrambler & Solve Timer",
+    description:
+      "Interactive web utility for speedcubers that generates random Rubik's Cube scrambles and tracks solve times with clean keyboard timing.",
+    image: "/projects/cube.jpg",
+    language: "JavaScript",
+    categories: ["Web & Mobile"],
+    highlights: [
+      "Generates random scramble sequences and records solve durations right in the browser.",
+      "Lightweight HTML/CSS/JavaScript app deployed live on Vercel.",
+    ],
+    tags: ["HTML", "CSS", "JavaScript"],
+    demoUrl: "https://cube-timer-lyart.vercel.app/",
+    demoLabel: "Live Demo",
+    githubUrl: "https://github.com/Davidcm2803/Cube-timer",
+  },
+  {
+    id: "bus-tour-java",
+    index: "16",
+    title: "San José Bus Tour (Java)",
+    subtitle: "Multithreaded Concurrency Simulation · Java Swing",
+    description:
+      "Desktop simulation of a guided bus tour through San José, Costa Rica built in Java with JFrame to demonstrate multithreading, synchronization, and concurrent UI updates.",
+    image: "/projects/bus.jpg",
+    language: "Java",
+    categories: ["Web & Mobile"],
+    highlights: [
+      "Built in Java using Swing/JFrame with concurrent threads coordinating bus routes and live visual state.",
+      "Demonstrates practical Java concurrency, thread lifecycle control, and event-driven desktop UI.",
+    ],
+    tags: ["Java", "Threads & Concurrency", "JFrame / Swing"],
+    githubUrl: "https://github.com/Davidcm2803/Bus-tour",
+  },
+  {
     id: "todo-list",
+    index: "17",
     title: "Mobile Todo List",
     subtitle: "Mobile-First Task Manager",
     description:
       "Clean, mobile-first task management web app designed to organize daily activities quickly and improve personal productivity.",
     image: "/projects/todo.jpg",
     language: "JavaScript",
-    categories: ["Web & Tools"],
+    categories: ["Web & Mobile"],
     highlights: [
       "Responsive mobile-focused layout built with semantic HTML, CSS, and vanilla JavaScript.",
       "Instant task management deployed live on Vercel.",
@@ -336,6 +479,7 @@ export const projects = [
   },
   {
     id: "snake-game",
+    index: "18",
     title: "Snake Arcade",
     subtitle: "Desktop Arcade Game · Python & Tkinter",
     description:
@@ -352,13 +496,14 @@ export const projects = [
   },
   {
     id: "python-projects",
+    index: "19",
     title: "Python Automation Suite",
     subtitle: "Scripting, Data Processing & Algorithms",
     description:
       "Collection of Python projects and utilities focused on task automation, data processing pipelines, and algorithmic problem solving.",
     image: "/projects/python.jpg",
     language: "Python",
-    categories: ["Web & Tools"],
+    categories: ["Web & Mobile"],
     highlights: [
       "Modular scripts solving everyday automation, file processing, and programming challenges in Python.",
     ],
